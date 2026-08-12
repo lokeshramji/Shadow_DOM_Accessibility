@@ -1,0 +1,12 @@
+<!doctype html><html><body>
+<h1>Q3 Shadow DOM Testbed</h1><q3-shell></q3-shell>
+<script>
+class Shell extends HTMLElement{constructor(){super();const r=this.attachShadow({mode:"open"});
+const p=document.createElement("q3-panel");r.append(p)}}
+class Panel extends HTMLElement{constructor(){super();const r=this.attachShadow({mode:"open"});
+const s=document.createElement("section");s.setAttribute("aria-label","Account controls");
+const b=document.createElement("button");b.setAttribute("role","button");
+b.setAttribute("aria-label","Confirm transaction");b.textContent="Confirm";
+b.onclick=()=>b.setAttribute("data-result","confirmed");s.append(b);r.append(s)}}
+customElements.define("q3-shell",Shell);customElements.define("q3-panel",Panel);
+</script></body></html>
